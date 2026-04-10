@@ -15,7 +15,7 @@ The project is designed as a **production‑style command‑line application** w
 ---
 
 ## Project Structure
-
+```text
 Image-Classifier-Project/
 ├── Image Classifier Project.ipynb   # Exploration & experimentation
 ├── Image Classifier Project.html    # Static report (no execution required)
@@ -25,7 +25,7 @@ Image-Classifier-Project/
 ├── cat_to_name.json                 # Class label → flower name mapping
 ├── requirements.txt                 # Python dependencies
 └── README.md
-
+```
 ---
 
 ##  Requirements
@@ -42,7 +42,7 @@ All dependencies can be installed using:
 
 ```bash
 pip install -r requirements.txt
-
+```
 ---
 
 ##  How to Run the Project
@@ -52,10 +52,12 @@ This project can be executed entirely from the **command line**.
 ### Step 1: Prepare the Dataset
 
 Download the **Oxford 102 Flowers** dataset and ensure the following directory structure:
+```text
 flowers/
 ├── train/
 ├── valid/
 └── test/
+```
 Each subdirectory must contain one folder per class, where the folder name represents the class label.
 
 > **Note:** The dataset is not included in this repository due to size constraints.
@@ -73,7 +75,7 @@ python train.py flowers \
 --epochs 5 \
 --gpu \
 --save_dir saved_models
-
+```
 This command will:
 
 Load a pretrained VGG network
@@ -82,17 +84,19 @@ Train a custom classifier
 Save the trained model as a checkpoint
 
 Available Options
-
+```bash
 --arch : vgg16 or vgg13
 --epochs : number of training epochs
 --gpu : enable GPU training if available
 --save_dir : directory to save the trained checkpoint
-
+```
 ### Step 3: Run Inference
 Use the trained checkpoint to classify a new image:
+```bash
 python predict.py flowers/test/87/image_05485.jpg \
 saved_models/checkpoint.pth \
 --top_k 5
+```
 
 Example Output:
 1: magnolia (0.934)
@@ -131,7 +135,6 @@ The dataset is intentionally excluded from the repository.
 Users must download it separately and provide the dataset path via the CLI.
 
 
-
 ## Key Features
 
 End‑to‑end ML pipeline (training → inference)
@@ -140,12 +143,12 @@ Transfer learning with pretrained CNNs
 Reproducible and modular project structure
 Clear separation between training, inference, and utilities
 
-
 ## License
 This project is licensed under the MIT License.
  
-
-Author
+## Author
+```
 Talal Alhammami
 Machine Learning Engineer
 10.04.2026
+```
